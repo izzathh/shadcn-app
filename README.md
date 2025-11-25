@@ -1,42 +1,72 @@
-# My App (monorepo)
+# My App (Monorepo)
 
 This repository contains two parts:
-- `server/` — Express + TypeScript auth API
-- `client/` — Vite + React + shadcn frontend
+- server/  — Express + TypeScript Auth API
+- client/  — Vite + React + shadcn Frontend
 
-> ⚠️ Do **not** commit `.env` files with real secrets. Only `.env.example` is committed.
+⚠️ Do NOT commit .env files with real secrets.
+Only .env.example files should be committed.
 
-## Requirements
-- Node.js 18+ (or the version you use)
-- pnpm, npm or yarn (examples below use pnpm)
+--------------------------------------------------
+Requirements
+--------------------------------------------------
+- Node.js 22+ (or your preferred version)
+- npm (examples below use npm)
 
-## Quickstart (local)
+--------------------------------------------------
+Quickstart (Local Setup)
+--------------------------------------------------
 
-1. Clone the repo:
-   ```bash
-   git clone git@github.com:<your-username>/<repo>.git
-   cd <repo>
+1) Clone the repository
 
-2. Setup server:
+git clone git@github.com:<your-username>/<repo>.git
+cd <repo>
+
+--------------------------------------------------
+2) Setup Server (API)
+--------------------------------------------------
+
 cd server
 cp .env.example .env
-# edit .env and fill real values
-pnpm install
-pnpm run dev
-# server will run on http://localhost:3000 (if PORT=3000)
 
-3. Setup client:
+# Open .env and fill in real values
+
+npm install
+npm run dev
+
+# Server will run at:
+http://localhost:3000
+
+--------------------------------------------------
+3) Setup Client (Frontend)
+--------------------------------------------------
+
 cd ../client
 cp .env.example .env
-# edit .env if necessary
-pnpm install
-pnpm run dev
-# client will run on http://localhost:5173 (Vite default)
 
-Only run the following if setting up auth schema for the first time:
+# Open .env and adjust if needed
+
+npm install
+npm run dev
+
+# Client will run at:
+http://localhost:5173
+
+--------------------------------------------------
+4) Optional — Auth Schema Setup (Run only once)
+--------------------------------------------------
+
+Run these ONLY when initializing the auth database for the first time:
+
 npx @better-auth/cli@latest generate --config ./src/db/auth.ts
 npx @better-auth/cli@latest migrate --config ./src/db/auth.ts --yes
 
-4. Visit the app
-Open http://localhost:5173 (client)
-API endpoints available under http://localhost:3000/api/*
+--------------------------------------------------
+5) Access the App
+--------------------------------------------------
+
+Frontend:
+http://localhost:5173
+
+Backend API:
+http://localhost:3000/api/*
